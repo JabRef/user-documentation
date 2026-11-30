@@ -103,6 +103,10 @@ Mr. DLib is a service that calculates recommendations for you based on this titl
 
 <figure><img src="../../.gitbook/assets/relatedMrDLib.png" alt=""><figcaption></figcaption></figure>
 
+## Citations Tab
+
+The Citations tab shows two lists for the selected article: publications that cite it, and publications it references. Both lists are sorted by publication date with the newest publications first. Publications that have no usable publication date are placed at the end of the list.
+
 ## File Annotations Tab
 
 JabRef can display the content of annotations in PDFs linked to an entry.&#x20;
