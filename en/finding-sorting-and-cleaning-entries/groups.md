@@ -154,6 +154,8 @@ You can also specify characters to ignore, for instance, commas used between key
 
 If you enter `author` in the first _Field to group by_, a group will be created for each author's complete name (e.g. `John Smith`), containing all entries authored by this person. But if you enter `author` in the second _Field to group by_, a group will be created for each author's last name only (e.g. `Smith`), containing all entries authored by persons with this last name.
 
+If at least one entry has no value in the field you grouped by (e.g. no `ranking`), an additional **No value** subgroup is created alongside the value-based subgroups, collecting those entries. Like the other subgroups, it is generated automatically and cannot be edited, renamed or removed.
+
 The content of the group is updated dynamically whenever the database changes.
 
 #### Using the cited entries of a LaTeX document
