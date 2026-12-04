@@ -24,4 +24,4 @@ A: This might be a problem related to the font you are using. You can download s
 
 ## Q: Where can I find JabRef's log files?
 
-A: It's in `Users/.../Library/Logs/jabref/version`.
+A: On macOS, the log files are in `~/Library/Application Support/jabref/logs/{version}`, where `{version}` is the JabRef version you are using.

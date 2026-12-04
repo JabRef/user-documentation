@@ -20,7 +20,7 @@ Start regedit and create the following key: `HKEY_LOCAL_MACHINE\SOFTWARE\Wow6432
 
 ## Q: Where can I find JabRef's log files?
 
-A: On Windows, one finds the log files in `%APPDATA%\..\Local\org.jabref\jabref\Logs\{version}`. `{version}` indicates the currently used JabRef version.
+A: On Windows, one finds the log files in `%LOCALAPPDATA%\org.jabref\jabref\logs\{version}`. `{version}` indicates the currently used JabRef version.
 
 ## Q: I have issues with the Chinese display language in Windows 10 Enterprise. What can I do?
 
