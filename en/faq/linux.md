@@ -36,4 +36,4 @@ In the background, JabRef uses [JavaFX](https://en.wikipedia.org/wiki/JavaFX). A
 
 ## Where can I find JabRef's log files?
 
-A: On Linux, the path to the log files is `~/.local/share/jabref/logs/$version/`
+A: On Linux, the path to the log files is `~/.local/share/jabref/logs/$version/`. If the `XDG_DATA_HOME` environment variable is set, they are in `$XDG_DATA_HOME/jabref/logs/$version/` instead.
