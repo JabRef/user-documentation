@@ -6,9 +6,16 @@ description: Create an entry based on an ID such as DOI or ISBN.
 
 ## From an ID to an entry
 
-For other identifiers, choose **Library → New entry**, or click on the `New entry` button, or use the keyboard shortcut `CTRL + N`. In the lower part of the window, there are two boxes : "ID type" and "ID". In the field "ID type", you can select the desired identifier, e.g. "ISBN" (it works also for DOI). Then enter the identifier in the textbox below and press Enter. That will generate an entry based on the given ID (you can also click on "Generate"). The entry is added to your library and opened in the entry editor. In case an error occurs, a popup is shown.
+To create an entry from an identifier, choose Library → Enter Identifier or use the keyboard shortcut <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>
+Enter the identifier in the text field, then click Search. JabRef automatically detects the identifier type.
 
-![Window for selecting an entry type or the ID of an entry. Note: the actual content of the dialog depends on the database mode (BibTeX or biblatex).](../.gitbook/assets/jabref-5.3-selectentrytype.png)
+![Window for selecting an entry type or the ID of an entry. Note: the actual content of the dialog depends on the database mode (BibTeX or biblatex).](../.gitbook/assets/add-entry-using-an-ID-1.png)
+
+Alternatively, select Identifier type and choose the type from the dropdown list (e.g., DOI or ISBN)
+
+![Window for selecting an entry type or the ID of an entry. Note: the actual content of the dialog depends on the database mode (BibTeX or biblatex).](../.gitbook/assets/add-entry-using-an-ID-2.png)
+
+JabRef searches for the reference and creates an entry from the retrieved information. If the entry already exists in your library, you can use Jump to entry to open it.
 
 {% hint style="info" %}
 Sometimes the new entry contains a `url` field. This field usually points to the URL of the book at the respective online book store. In case you buy the book using this link, the service provider (e.g., [ebook.de](https://www.ebook.de)) receive a commission to fund the service.
