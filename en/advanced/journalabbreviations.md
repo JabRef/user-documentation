@@ -25,6 +25,10 @@ If the current journal name is not found in your journal lists, the field will n
 
 To convert the journal names of many entries in bulk, you can select any number of entries and go to **Quality → Clean up entries → Journal-related → Manage journal abbreviations**. From the dropdown menu, choose an action: **Abbreviate (default)**, **Abbreviate (dotless)**, **Abbreviate (shortest unique)**, **Unabbreviate** or **No changes**. These actions will abbreviate or unabbreviate the journal names of all selected entries for which the journal name could be found in your journal lists.
 
+## Enabling and disabling abbreviation lists
+
+Each journal list in **Options → Preferences → Journal abbreviations** (the built-in list, your personal list, and any external lists) has its own **Enabled** checkbox, checked by default. Unchecking it disables that list without removing it: journal names found only in a disabled list are no longer abbreviated or unabbreviated, but the list stays visible and can still be edited. Enabled/disabled states are applied once you click **Save**, take effect immediately without restarting JabRef, and persist across restarts.
+
 ## Setting up additional journal lists
 
 In addition to the build-in journal list, you can have a personal list and external lists.
