@@ -62,12 +62,21 @@ For shared remote libraries and more advanced history, we recommend to use [git 
   `/home/<username>/.local/share/org.jabref/jabref`
 * **Windows:** \
   Windows 7/10:\
-  `C:\Users\<Account>\AppData\org.jabref\jabref`\
+  `C:\Users\<Account>\AppData\Local\org.jabref\jabref\backups`\
   Alternatively, open the run dialogue by pressing `Windows+R`, then enter `%APPDATA%\..\Local\org.jabref\jabref` \
   Windows XP: \
   `C:\Documents and Settings\<Account>\Application Data\Local Settings\org.jabref\jabref>`
 * **Mac OS X:** \
   `/Users/username/Library/Application Support/org.jabref/jabref`
+
+#### How can I change the backup directory?
+
+You can change where JabRef stores the backup files in **File → Preferences → General**, section **Saving**:
+
+* **Create backup** turns the automatic backup on or off. When it is turned off, the backup directory field is disabled.
+* The field next to it shows the backup directory. Click on the folder icon to choose another folder.
+
+If you do not change it, JabRef uses the user data dir listed above. After changing the backup directory, restart JabRef so that the new directory is used.
 
 ## Automatic saving of the current library
 
