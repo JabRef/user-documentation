@@ -11,7 +11,7 @@ Enter the identifier in the text field, then click Search. JabRef automatically 
 
 ![Window for selecting an entry type or the ID of an entry. Note: the actual content of the dialog depends on the database mode (BibTeX or biblatex).](../.gitbook/assets/add-entry-using-an-ID-1.png)
 
-Alternatively, select Identifier type and choose the type from the dropdown list (e.g., DOI or ISBN)
+Alternatively, select **Identifier type**, scroll down the list, and choose the desired type (e.g., DOI or ISBN).
 
 ![Window for selecting an entry type or the ID of an entry. Note: the actual content of the dialog depends on the database mode (BibTeX or biblatex).](../.gitbook/assets/add-entry-using-an-ID-2.png)
 
@@ -45,7 +45,7 @@ First, [eBook.de's](https://www.ebook.de/de/) API is used to fetch bibliographic
 
 ID search is carried out using the [International Standard Book Number](https://en.wikipedia.org/wiki/International_Standard_Book_Number).
 
-![Screenshot of new entry dialog](../.gitbook/assets/newentrychoosetype-idgeneratorhighlighted-isbn.png)
+![Screenshot of new entry dialog](../.gitbook/assets/identifier-type-isbn.png)
 
 ### DiVA
 
@@ -53,7 +53,7 @@ ID search is carried out using the [International Standard Book Number](https://
 
 ID search is carried out using the DiVA id (diva2).
 
-![Screenshot of new entry dialog](../.gitbook/assets/newentrychoosetype-idgeneratorhighlighted-diva.png)
+![Screenshot of new entry dialog](../.gitbook/assets/identifier-type-diva.png)
 
 ### DOI
 
@@ -61,7 +61,7 @@ JabRef uses [http://dx.doi.org/](http://dx.doi.org) (provided by [http://crossre
 
 ID search is carried out using the DOI.
 
-![Screenshot of new entry dialog](../.gitbook/assets/newentrychoosetype-idgeneratorhighlighted.png)
+![Screenshot of new entry dialog](../.gitbook/assets/identifier-type-doi.png)
 
 {% hint style="warning" %}
 If JabRef cannot find the reference of your DOI using this ID type, please, try the same DOI with the ID type "mEDRA". The ID type mEDRA looks for the reference corresponding to a DOI too, but using another registration agency.
@@ -105,7 +105,7 @@ ID search is carried out using the DOI.
 
 ID search is carried out using the [ADS Bibcode](http://adsabs.github.io/help/actions/bibcode).
 
-![Screenshot of new entry dialog](../.gitbook/assets/newentrychoosetype-idgeneratorhighlighted-ads.png)
+![Screenshot of new entry dialog](../.gitbook/assets/identifier-type-sao-nasa-ads.png)
 
 ### Software Heritage
 
@@ -125,7 +125,7 @@ IETF (Internet Engineering Task Force) Datatracker is a database that "contains 
 
 ID search is carried out using the (Request for Comments number) (RFC) of the IETF database.
 
-![Screenshot of new entry dialog](../.gitbook/assets/newentrychoosetype-idgeneratorhighlighted-rfc.png)
+![Screenshot of new entry dialog](../.gitbook/assets/identifier-type-rfc.png)
 
 ### zbMATH Open
 
