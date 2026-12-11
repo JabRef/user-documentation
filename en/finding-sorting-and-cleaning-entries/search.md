@@ -43,6 +43,17 @@ JabRef defines the following pseudo fields:
 
 If the search term contains spaces, enclose it in quotes. Do _not_ use spaces in the field specification! E.g., to search for entries with the title "image processing", type: `title = "image processing"`
 
+Without quotes, only the first word belongs to the field. All following words are separate search terms that are searched in _any_ field. They are combined with `and`:
+
+| Query                           | How JabRef reads it                                                    |
+| ------------------------------- | ---------------------------------------------------------------------- |
+| `title = "image processing"`    | The title contains the phrase "image processing"                       |
+| `title = image processing`      | The title contains "image" `and` any field contains "processing"       |
+| `date = "this is an Organisation"` | The date field contains the whole phrase                            |
+| `date = this is an Organisation`   | The date contains "this" `and` any field contains "is", "an" and "Organisation" |
+
+Keep in mind that `=` means "contains", so a term also matches inside longer words. For example, `author = an` finds "**An**na", "Br**an**don" and "Ali **an**d Bob". This also applies to the unfielded words above, which is why they may be highlighted in unexpected places. To match whole field values only, use `==` (exact match).
+
 ## Search using parentheses, `and`, `or` and `not`
 
 To search for entries with the title _or_ the keyword "image processing", type: `title|keywords = "image processing"`. To search for entries _without_ the title or the keyword "image processing", type: `title|keywords != "image processing"` It is also possible to chain search expressions. In general, you can use `and`, `or`, `not`, and parentheses as intuitively expected:
