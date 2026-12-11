@@ -37,3 +37,14 @@ In the background, JabRef uses [JavaFX](https://en.wikipedia.org/wiki/JavaFX). A
 ## Where can I find JabRef's log files?
 
 A: On Linux, the path to the log files is `~/.local/share/jabref/logs/$version/`. If the `XDG_DATA_HOME` environment variable is set, they are in `$XDG_DATA_HOME/jabref/logs/$version/` instead.
+
+## JabRef is stuck in full screen and menus close immediately. What can I do?
+
+On Linux Mint with the Cinnamon desktop, JabRef may start in full screen (the title bar and the panel are not visible), and menus like "File" or "Edit" close immediately after opening them.
+
+This is caused by the Cinnamon panel being set to "Hide intelligently", which hides the panel whenever the focused window is maximized. To fix it:
+
+1. Right-click the panel and choose **Panel settings**.
+2. Change **Auto-hide panel** from "Hide intelligently" to "Always visible".
+
+Updating to the latest JabRef version also solved the problem for several users. See [JabRef/jabref#10731](https://github.com/JabRef/jabref/issues/10731) for details.
