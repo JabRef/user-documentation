@@ -45,6 +45,7 @@
     * [Migration of pre-3.6 SQL databases into a shared SQL database](collaborative-work/sqldatabase/sqldatabasemigration.md)
   * [Push to CiteDrive](collaborative-work/citedrive.md)
   * [Export](collaborative-work/export/README.md)
+    * [Export formats](collaborative-work/export/export-formats.md)
     * [Custom export filters](collaborative-work/export/customexports.md)
   * [Send as email](collaborative-work/send-as-email.md)
 * [AI functionality](ai/README.md)

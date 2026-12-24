@@ -1,12 +1,13 @@
 # Export
 
-The order of the exported entries can be set in **File → Preferences,** tab **File**, under the menu "Export sort order".
+The order of the exported entries can be set in **File → Preferences**, tab **Export**, under "Export sort order".
 
-{% hint style="warning" %}
-This help page should describe the menu File -&gt; Export \(and the various file formats available\).
+To export a library, use **File → Export → Export all entries...** or **File → Export → Export selected entries...**, and choose the format in the file dialog.
+To convert a library on the command line, use [`jabkit convert`](../../jabkit.md#converting-between-formats).
 
-Please, populate this page. Visit our page about [how to edit a help page](../../contributing/how-to-improve-the-help-page.md#editing-help-pages-directly-in-the-browser).
-{% endhint %}
+See the [list of export formats](export-formats.md) for everything JabRef can export to.
+
+{% page-ref page="export-formats.md" %}
 
 {% page-ref page="customexports.md" %}
 

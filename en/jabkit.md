@@ -89,6 +89,17 @@ Commands:
 
 Hint: Using `jabkit <COMMAND> --help` will show the supported options for each command.
 
+## Converting between Formats
+
+`jabkit convert` converts a library to another format:
+
+```bash
+jabkit convert references.bib --output-format yaml --output references.yaml
+```
+
+This example writes CSL YAML. See the [list of export formats](collaborative-work/export/export-formats.md) for all format IDs.
+Without `--output-format`, BibTeX is written. Without `--output`, the result is printed to the console.
+
 ## Updating PDF Metadata
 
 `jabkit pdf update` writes XMP metadata and/or an embedded BibTeX attachment to linked PDFs (`--format=xmp,bibtex-attachment`).
