@@ -137,14 +137,15 @@ The following fields are treated as follows during export:
 | issn | StandardNumber |
 | lccn | StandardNumber |
 | mrnumer | StandardNumber |
-| address \(if field contains at least one comma\) | City |
-| address \(if field does not contain a comma\) | City, StateProvince, CountryRegion |
-| location \(if field contains at least one comma\) | City |
-| location \(if field does not contain a comma\) | City, StateProvince, CountryRegion |
+| address \(if field contains a comma and at most three words\) | City, StateProvince, CountryRegion |
+| address \(all other cases\) | City |
+| location \(if field contains a comma and at most three words\) | City, StateProvince, CountryRegion |
+| location \(all other cases\) | City |
 | &lt;EntryType is thesis&gt; | ThesisType |
 | &lt;EntryType is patent&gt; number | PatentNumber |
 | number \(entry is not patent\) | Number |
-| Authors/Editors \(single author/editor is enclosed in curly braces\) | Corporate |
+| author \(if enclosed in curly braces\) | Corporate |
+| editor, translator \(if enclosed in curly braces\) | Last |
 | author \(if entry type is patent\) | Inventor |
 
 ### Special Import treatment
@@ -155,5 +156,26 @@ The following fields are treated as follows during import:
 | :--- | :--- |
 | organization | ConferenceName |
 | journaltitle | Journal |
-| location | City, StateProvince, CountryRegion |
+| location | City, StateProvince, CountryRegion \(empty parts are left out\) |
+| author \(enclosed in curly braces\) | Corporate |
+| language | LCID \(a number such as `1031` or a language tag such as `de-DE`\) |
+
+A source without a `SourceType` is imported as `misc`.
+
+### Names
+
+The XML format stores each person with the elements `Last`, `First`, and `Middle`.
+
+| BibTeX/biblatex representation | Last | First | Middle |
+| :--- | :--- | :--- | :--- |
+| Bach, Johann Sebastian | Bach | Johann | Sebastian |
+| García Márquez, Gabriel | García Márquez | Gabriel | |
+| van der Berg, Jan | van der Berg | Jan | |
+| King, Jr., Martin Luther | King, Jr. | Martin | Luther |
+
+The XML format has no element for name suffixes such as "Jr.". Therefore, JabRef writes them into `Last`.
+
+To export an organization, enclose its name in curly braces, for example `{JabRef Developers}`. An organization as author is written as `Corporate`. The XML format does not allow `Corporate` for editors and translators. For them, JabRef writes the name of the organization into `Last`.
+
+During import, JabRef adds the curly braces for `Corporate`. It also adds them if `Last` consists of several words and there is neither `First` nor `Middle`. BibTeX cannot distinguish such a person from an organization. Therefore, if this person is the only author, JabRef writes the name as `Corporate` when exporting the entry again.
 
