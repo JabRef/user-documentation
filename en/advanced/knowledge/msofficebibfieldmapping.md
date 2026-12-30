@@ -177,5 +177,5 @@ The XML format has no element for name suffixes such as "Jr.". Therefore, JabRef
 
 To export an organization, enclose its name in curly braces, for example `{JabRef Developers}`. An organization as author is written as `Corporate`. The XML format does not allow `Corporate` for editors and translators. For them, JabRef writes the name of the organization into `Last`.
 
-During import, JabRef adds the curly braces for `Corporate`. It also adds them if `Last` consists of several words and there is neither `First` nor `Middle`.
+During import, JabRef adds the curly braces for `Corporate`. It also adds them if `Last` consists of several words and there is neither `First` nor `Middle`. BibTeX cannot distinguish such a person from an organization. Therefore, if this person is the only author, JabRef writes the name as `Corporate` when exporting the entry again.
 
