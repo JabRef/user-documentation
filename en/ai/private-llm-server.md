@@ -5,7 +5,7 @@ This page shows how to let JabRef use a language model that runs on your own har
 The model can run in two places:
 
 * **On your own computer.** This works if your computer has a GPU with enough memory, or for small models.
-* **On a GPU server.** Many research groups have a GPU server in the basement, while the researchers work on their laptops.
+* **On a GPU server.** Many research groups have a GPU server in the basement, while the researchers work on a different device.
 
 The steps are the same for both; if the model runs on your own computer, skip Step 2. We use this example setup throughout the page. Replace the names with your own.
 
@@ -13,43 +13,16 @@ The steps are the same for both; if the model runs on your own computer, skip St
 | --- | --- |
 | GPU server | `gpu-server.example.org`, running Linux |
 | Your account there | `alice` |
-| Your computer | Windows laptop with JabRef |
-| Language model | `qwen3.8:27b` (needs about 17 GB of GPU memory) |
+| Your computer | Device with JabRef |
+| Language model | `qwen3.8:27b` |
 
 ## What stays where
 
 When you chat with a PDF or let JabRef summarize it, three things happen:
 
-1. JabRef reads the PDF on your laptop and cuts the text into small pieces.
-2. JabRef computes the "embeddings" of these pieces, also on your laptop. JabRef downloads the embedding model once; JabRef uploads no text of your PDFs.
+1. JabRef reads the PDF on your device and cuts the text into small pieces.
+2. JabRef computes the "embeddings" of these pieces, also on your device. JabRef downloads the embedding model once; JabRef uploads no text of your PDFs.
 3. JabRef sends the relevant pieces together with your question to the language model. **This is the only step where PDF text leaves JabRef.** With the setup below, it goes to your own computer or server and nowhere else.
-
-## Choosing hardware and a model
-
-* The whole model should fit into the GPU memory (VRAM). Otherwise, the model runs partly in the main memory (slow) or even on the disk (unusable).
-* The "b" in a model name stands for **b**illion parameters. With the usual 4-bit compression, a model needs roughly 0.6 GB per billion parameters, plus some memory for the context window.
-* Smaller models are faster but answer worse. Start with a model that fits your hardware and switch to a larger one if the answers are not good enough.
-* Some models are a "mixture of experts": `125b-a6b` means 125 billion parameters, of which only 6 billion work on each word. Such a model needs the memory of its full size but answers as fast as a small model.
-* Speed depends above all on how fast the hardware can read its memory. A modern GPU with lots of memory is best. Apple computers with M-series chips also work well, because the GPU shares the main memory.
-
-Which model makes sense depends on your hardware budget. A typical laptop runs models below 9b. A workstation or GPU server for a research group or a small company runs models between 27b and 120b. Larger models need two or more data center GPUs.
-
-{% hint style="info" %}
-This information dates from mid September 2026. New models appear every few months, so if you read this later, try more modern models of a similar size from [Ollama's model library](https://ollama.com/library).
-{% endhint %}
-
-| GPU memory | Model | Notes |
-| --- | --- | --- |
-| 128 GB or more | `qwen3.8-flash-next:125b-a6b-q4` | About 105 GB; mixture of experts, so it answers fast |
-| 80 GB | `gpt-oss:120b` | About 65 GB; mixture of experts, so it answers fast |
-| 24 GB | `qwen3.8:27b` | Good answers, also for non-English questions |
-| 16 GB | `gpt-oss:20b` | Faster, answers slightly shorter |
-| 8 to 12 GB | `granite4.2:8b` | Thinks longer before answering |
-| no GPU | `granite4.2:3b` | Slow, weaker answers; enough to [add entries using reference text](../collect/newentryfromplaintext.md) |
-
-{% hint style="warning" %}
-Model names ending in `cloud` (for instance `deepseek-v4-pro:cloud`) do not run on your hardware. Ollama sends your requests to its own servers. Many of the largest models are only available this way in Ollama.
-{% endhint %}
 
 ## Step 1: Install Ollama
 
@@ -107,13 +80,13 @@ A larger context needs more GPU memory, so increase it step by step.
 Ollama is one option. Any program that provides an OpenAI-compatible API works, for instance [LM Studio](https://lmstudio.ai/) or [llama.cpp](https://github.com/ggml-org/llama.cpp). Use its address as "API base URL" in Step 3.
 {% endhint %}
 
-## Step 2: Connect your laptop to the server
+## Step 2: Connect your device to the server
 
 Skip this step if Ollama runs on your own computer.
 
-Ollama has no password and does not encrypt its traffic, so do not open its port to the network. Instead, connect through SSH, which you most likely already use to log in to the server. The SSH tunnel makes the server's Ollama appear on your laptop as `localhost:11434`, and SSH encrypts everything on the way.
+Ollama has no password and does not encrypt its traffic, so do not open its port to the network. Instead, connect through SSH, which you most likely already use to log in to the server. The SSH tunnel makes the server's Ollama appear on your device as `localhost:11434`, and SSH encrypts everything on the way.
 
-Open a terminal on your laptop (on Windows: "Terminal" or "PowerShell"; Windows 10 and 11 ship `ssh` and `curl`) and run:
+Open a terminal on your device (on Windows: "Terminal" or "PowerShell"; Windows 10 and 11 ship `ssh` and `curl`) and run:
 
 ```shell
 ssh -N -L 11434:localhost:11434 alice@gpu-server.example.org
@@ -142,13 +115,9 @@ Open **File → Preferences → AI** and set:
 | Enable AI functionality in JabRef | checked |
 | AI provider | OpenAI (or API compatible) |
 | Chat model | `qwen3.8:27b` (type the name, it does not need to be in the list) |
-| API key | `ollama` (any text works; Ollama ignores it) |
-| Expert settings → **Customize expert settings** | **checked** |
+| API key | `JabRef` (any text works; Ollama ignores it) |
+| Expert settings → Customize expert settings | checked |
 | Expert settings → API base URL (used only for LLM) | `http://localhost:11434/v1` |
-| Expert settings → Context window size | `32768` (the context length you set in Ollama) |
-| Expert settings → Embedding model | `BAAI/bge-small-en-v1.5` for English papers, `BAAI/bge-m3` for other languages (larger and slower) |
-
-The embedding model always runs on your laptop, not on the server. If you change it after JabRef already processed your PDFs, run **Tools → Clear embeddings cache** so that JabRef computes the embeddings again.
 
 Click "Save".
 
@@ -158,9 +127,70 @@ Click "Save".
 
 Never enter a real API key of a commercial provider here. If you used one before, clear the "API key" field for each provider you used.
 
-## Step 4: Block commercial AI providers on your laptop
+## Step 4: Try it
 
-As a safety net, block the commercial providers on your laptop. Then a wrong setting leads to an error message in JabRef instead of text leaving your laptop.
+1. If the model runs on a GPU server, start the SSH tunnel (Step 2).
+2. Open a library in JabRef and select an entry with a linked PDF.
+3. Open the "AI chat" tab in the entry editor and ask "What is the main contribution of this paper?".
+
+While JabRef is waiting for the answer, you can watch the model work (on the server, if you use one):
+
+```shell
+ollama ps
+```
+
+The output shows `qwen3.8:27b` together with its memory usage.
+
+
+## Choosing hardware and a model
+
+* Ideally, the whole model should fit into the GPU memory (VRAM). Otherwise, the model runs partly in the main memory (slow) or even on the disk (unusable).
+* The "b" in a model name stands for **b**illion parameters. With the usual 4-bit compression, a model needs roughly 0.6 GB per billion parameters, plus some memory for the context window.
+* Smaller models are faster but answer worse. It is recommended to start with a model that fits your hardware and only switch to a larger one if the responses are not good enough. Model training improves over time, so smaller newer models can beat older larger models in benchmarks.
+* Some models are a "mixture of experts". For example, `35b-a3b` means 35 billion parameters, of which only 3 billion work on each word. Such a model needs the memory of its full size but answers as fast as a small model.
+* Speed (tokens / second) depends largely on how fast the hardware can read its memory. A modern GPU with lots of memory is great. Hardware where the GPU shares the main memory works decently too, such as Apple computers with M-series chips. Some devices feature neural engines too. Other non-hardware approaches to optimize speed are unique model architectures (e.g. MoE or with N-Grams) and algorithms employed by the inference engines to make use of your hardware as optimally as possible.
+
+Which model makes sense depends on your hardware budget.
+
+{% hint style="info" %}
+This information dates from Dezember 2026. New models appear regularly, so if you read this later, try more modern models of a similar size.
+{% endhint %}
+
+#### Examples from the [Ollama Model library](https://ollama.com/library)
+
+| Memory requirements | Model | URL | Release Date | Notes |
+| --- | --- | --- | --- | --- |
+| 232 GB | `mistral-5-flash:422b-a24b-q4_K_M`| [URL](https://ollama.com/library/mistral-5-flash)   | 2026-12 | MoE |
+| 65 GB | `gpt-oss:120b`                     | [URL](https://ollama.com/library/gpt-oss:120b)      | 2025-08 | MoE; 5.1B active parameters|
+| 54 GB | `mistral-5-nano:95b-a7b-q4_K_M`    | [URL](https://ollama.com/library/mistral-5-nano)    | 2026-12 | MoE   |
+| 37 GB | `qwen4:35b-a3b-q4_K_M`             | [URL](https://ollama.com/library/qwen4)             | 2026-12 | MoE   |
+| 18 GB | `qwen3.8:27b-q4_K_M`               | [URL](https://ollama.com/library/qwen3.8)           | 2026-08 | Dense |
+| 14 GB | `gpt-oss:20b`                      | [URL](https://ollama.com/library/gpt-oss/tags)      | 2025-08 | MoE, 3.6B active Parameters |
+| 5,3 GB | `granite4.2:8b-q4_K_M`            | [URL](https://ollama.com/library/granite4.2/tags)   | 2026-08 | Dense |
+| 4 GB   | `granite4.2:3b-q8_0`              | [URL](https://ollama.com/library/granite4.2/tags)   | 2026-08 | Dense; enough to [add entries using reference text](../collect/newentryfromplaintext.md) |
+| 2,2 GB | `granite4.2:3b-q4_K_M`            | [URL](https://ollama.com/library/granite4.2/tags)   | 2026-08 | Q4_K_M is a [GGUF](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md) file format that compresses the model |
+
+Stated memory requirements are taken from the Ollama model page and only a minimal estimate. Large context sizes will certainly require more memory.
+
+{% hint style="warning" %}
+Model names ending in `cloud` (for instance `deepseek-v4-pro:cloud`) do not run on your hardware. Ollama sends your requests to its own servers. Many of the largest models are only available this way in Ollama.
+{% endhint %}
+
+#### Jabref recommended embedding models
+
+| Model| Quality (Gemoetric mean of [MTEB](https://huggingface.co/spaces/mteb/leaderboard) benchmark score) | Speed | Size | languages | Notes |
+| --- | --- | --- | --- | --- | --- |
+`intfloat/multilingual-e5-small` | High ([57,9](https://arxiv.org/pdf/2402.05672)) | fast | small | multilingual | Best compromise between quality, speed and size at the date of writing; MoE Architecture |
+`intfloat/multilingual-e5-large-instruct` | High ([64,4](https://arxiv.org/pdf/2402.05672))| slow | large | multilingual | |
+`BAAI/bge-m3` | | slow | large | multilingual | |
+`BAAI/bge-small-en-v1.5` | Medium | fast | small | English| |
+
+The embedding model always runs on your hardware, not on the server. If you change it after JabRef already processed your PDFs, run **Tools → Clear embeddings cache** so that JabRef computes the embeddings again.
+
+
+## Block sending data to commercial AI providers
+
+As a safety net, block the commercial providers on your device. Any wrong setting will henceforth lead to an error message in JabRef.
 
 {% tabs %}
 {% tab title="Windows" %}
@@ -179,23 +209,9 @@ Run `sudo nano /etc/hosts` and add these lines at the end:
 0.0.0.0 router.huggingface.co
 ```
 
-Note that this also blocks these providers for all other programs on your laptop.
+Note that this also blocks these providers for all other programs on your device.
 
-## Step 5: Try it
-
-1. If the model runs on a GPU server, start the SSH tunnel (Step 2).
-2. Open a library in JabRef and select an entry with a linked PDF.
-3. Open the "AI chat" tab in the entry editor and ask "What is the main contribution of this paper?".
-
-While JabRef is waiting for the answer, you can watch the model work (on the server, if you use one):
-
-```shell
-ollama ps
-```
-
-The output shows `qwen3.8:27b` together with its memory usage.
-
-## Other ways PDFs can leave your laptop
+## How other JabRef-internal data can leave your device
 
 The AI features are not the only part of JabRef that talks to online services. If your PDFs must stay private, check these as well:
 
