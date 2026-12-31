@@ -65,7 +65,7 @@ Model names ending in `cloud` (for instance `deepseek-v4-pro:cloud`) do not run 
 `intfloat/multilingual-e5-small` | High ([57,9](https://arxiv.org/pdf/2402.05672)) | fast | small | multilingual | Best compromise between quality, speed and size at the date of writing; MoE Architecture |
 `intfloat/multilingual-e5-large-instruct` | High ([64,4](https://arxiv.org/pdf/2402.05672))| slow | large | multilingual | Best overall quality at the date of writing |
 `BAAI/bge-m3` | | slow | large | multilingual | |
-`BAAI/bge-small-en-v1.5` | Medium | fast | small | English only | |
+`BAAI/bge-small-en-v1.5` | Medium | fast | small | English| |
 
 The embedding model always runs on your hardware, not on the server. If you change it after JabRef already processed your PDFs, run **Tools → Clear embeddings cache** so that JabRef computes the embeddings again.
 
