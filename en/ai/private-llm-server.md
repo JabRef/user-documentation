@@ -26,30 +26,48 @@ When you chat with a PDF or let JabRef summarize it, three things happen:
 
 ## Choosing hardware and a model
 
-* The whole model should fit into the GPU memory (VRAM). Otherwise, the model runs partly in the main memory (slow) or even on the disk (unusable).
+* Ideally, the whole model should fit into the GPU memory (VRAM). Otherwise, the model runs partly in the main memory (slow) or even on the disk (unusable).
 * The "b" in a model name stands for **b**illion parameters. With the usual 4-bit compression, a model needs roughly 0.6 GB per billion parameters, plus some memory for the context window.
-* Smaller models are faster but answer worse. Start with a model that fits your hardware and switch to a larger one if the answers are not good enough.
-* Some models are a "mixture of experts": `125b-a6b` means 125 billion parameters, of which only 6 billion work on each word. Such a model needs the memory of its full size but answers as fast as a small model.
-* Speed depends above all on how fast the hardware can read its memory. A modern GPU with lots of memory is best. Apple computers with M-series chips also work well, because the GPU shares the main memory.
+* Smaller models are faster but answer worse. It is recommended to start with a model that fits your hardware and switch to a larger one if the answers are not good enough. Model training improves over time, so smaller newer models can beat older larger models in benchmarks.
+* Some models are a "mixture of experts". For example, `35b-a3b` means 35 billion parameters, of which only 3 billion work on each word. Such a model needs the memory of its full size but answers as fast as a small model.
+* Speed (tokens / second) depends largely on how fast the hardware can read its memory. A modern GPU with lots of memory is great. Hardware where the GPU shares the main memory works decently too, such as Apple computers with M-series chips. Some devices feature neural engines too. Other non-hardware approaches to optimize speed are unique model architectures (e.g. MoE or with N-Grams) and algorithms employed by the inference engines to make use of your hardware as optimally as possible.
 
-Which model makes sense depends on your hardware budget. A typical laptop runs models below 9b. A workstation or GPU server for a research group or a small company runs models between 27b and 120b. Larger models need two or more data center GPUs.
+Which model makes sense depends on your hardware budget.
 
 {% hint style="info" %}
-This information dates from mid September 2026. New models appear every few months, so if you read this later, try more modern models of a similar size from [Ollama's model library](https://ollama.com/library).
+This information dates from Dezember 2026. New models appear regularly, so if you read this later, try more modern models of a similar size.
 {% endhint %}
 
-| GPU memory | Model | Notes |
-| --- | --- | --- |
-| 128 GB or more | `qwen3.8-flash-next:125b-a6b-q4` | About 105 GB; mixture of experts, so it answers fast |
-| 80 GB | `gpt-oss:120b` | About 65 GB; mixture of experts, so it answers fast |
-| 24 GB | `qwen3.8:27b` | Good answers, also for non-English questions |
-| 16 GB | `gpt-oss:20b` | Faster, answers slightly shorter |
-| 8 to 12 GB | `granite4.2:8b` | Thinks longer before answering |
-| no GPU | `granite4.2:3b` | Slow, weaker answers; enough to [add entries using reference text](../collect/newentryfromplaintext.md) |
+#### Examples from the [Ollama Model library](https://ollama.com/library):
+
+| Memory requirements | Model | URL | Release Date | Notes |
+| --- | --- | --- | --- | --- |
+| 232 GB | `mistral-5-flash:422b-a24b-q4_K_M`| [URL](https://ollama.com/library/mistral-5-flash)   | 2026-12 | MoE |
+| 65 GB | `gpt-oss:120b`                     | [URL](https://ollama.com/library/gpt-oss:120b)      | 2025-08 | MoE; 5.1B active parameters|
+| 54 GB | `mistral-5-nano:95b-a7b-q4_K_M`    | [URL](https://ollama.com/library/mistral-5-nano)    | 2026-12 | MoE   |
+| 37 GB | `qwen4:35b-a3b-q4_K_M`             | [URL](https://ollama.com/library/qwen4)             | 2026-12 | MoE   |
+| 18 GB | `qwen3.8:27b-q4_K_M`               | [URL](https://ollama.com/library/qwen3.8)           | 2026-08 | Dense |
+| 14 GB | `gpt-oss:20b`                      | [URL](https://ollama.com/library/gpt-oss/tags)      | 2025-08 | MoE, 3.6B active Parameters |
+| 5,3 GB | `granite4.2:8b-q4_K_M`            | [URL](https://ollama.com/library/granite4.2/tags)   | 2026-08 | Dense |
+| 4 GB   | `granite4.2:3b-q8_0`              | [URL](https://ollama.com/library/granite4.2/tags)   | 2026-08 | Dense; enough to [add entries using reference text](../collect/newentryfromplaintext.md) |
+| 2,2 GB | `granite4.2:3b-q4_K_M`            | [URL](https://ollama.com/library/granite4.2/tags)   | 2026-08 | Q4_K_M is a [GGUF](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md) file format that compresses the model |
+
+Stated memory requirements are taken from the Ollama model page and only a minimal estimate. Large context sizes will certainly require more memory.
 
 {% hint style="warning" %}
 Model names ending in `cloud` (for instance `deepseek-v4-pro:cloud`) do not run on your hardware. Ollama sends your requests to its own servers. Many of the largest models are only available this way in Ollama.
 {% endhint %}
+
+#### Jabref recommended embedding models:
+
+| Model| Quality (Gemoetric mean of [MTEB](https://huggingface.co/spaces/mteb/leaderboard) benchmark score) | Speed | Size | languages | Notes |
+| --- | --- | --- | --- | --- | --- |
+`intfloat/multilingual-e5-small` | High ([57,9](https://arxiv.org/pdf/2402.05672)) | fast | small | multilingual | Best compromise between quality, speed and size at the date of writing; MoE Architecture |
+`intfloat/multilingual-e5-large-instruct` | High ([64,4](https://arxiv.org/pdf/2402.05672))| slow | large | multilingual | Best overall quality at the date of writing |
+`BAAI/bge-m3` | | slow | large | multilingual | |
+`BAAI/bge-small-en-v1.5` | Medium | fast | small | English only | |
+
+The embedding model always runs on your hardware, not on the server. If you change it after JabRef already processed your PDFs, run **Tools → Clear embeddings cache** so that JabRef computes the embeddings again.
 
 ## Step 1: Install Ollama
 
@@ -141,14 +159,10 @@ Open **File → Preferences → AI** and set:
 | --- | --- |
 | Enable AI functionality in JabRef | checked |
 | AI provider | OpenAI (or API compatible) |
-| Chat model | `qwen3.8:27b` (type the name, it does not need to be in the list) |
-| API key | `ollama` (any text works; Ollama ignores it) |
-| Expert settings → **Customize expert settings** | **checked** |
+| Chat model | `granite4.2:3b-q8_0` (type the name, it does not need to be in the list) |
+| API key | `JabRef` (any text works; Ollama ignores it) |
+| Expert settings → Customize expert settings | checked |
 | Expert settings → API base URL (used only for LLM) | `http://localhost:11434/v1` |
-| Expert settings → Context window size | `32768` (the context length you set in Ollama) |
-| Expert settings → Embedding model | `BAAI/bge-small-en-v1.5` for English papers, `BAAI/bge-m3` for other languages (larger and slower) |
-
-The embedding model always runs on your laptop, not on the server. If you change it after JabRef already processed your PDFs, run **Tools → Clear embeddings cache** so that JabRef computes the embeddings again.
 
 Click "Save".
 
