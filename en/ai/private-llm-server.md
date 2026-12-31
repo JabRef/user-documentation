@@ -58,7 +58,7 @@ Stated memory requirements are taken from the Ollama model page and only a minim
 Model names ending in `cloud` (for instance `deepseek-v4-pro:cloud`) do not run on your hardware. Ollama sends your requests to its own servers. Many of the largest models are only available this way in Ollama.
 {% endhint %}
 
-#### Jabref recommended embedding models:
+#### Jabref recommended embedding models
 
 | Model| Quality (Gemoetric mean of [MTEB](https://huggingface.co/spaces/mteb/leaderboard) benchmark score) | Speed | Size | languages | Notes |
 | --- | --- | --- | --- | --- | --- |
