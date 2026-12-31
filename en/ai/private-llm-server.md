@@ -38,7 +38,7 @@ Which model makes sense depends on your hardware budget.
 This information dates from Dezember 2026. New models appear regularly, so if you read this later, try more modern models of a similar size.
 {% endhint %}
 
-#### Examples from the [Ollama Model library](https://ollama.com/library):
+#### Examples from the [Ollama Model library](https://ollama.com/library)
 
 | Memory requirements | Model | URL | Release Date | Notes |
 | --- | --- | --- | --- | --- |
