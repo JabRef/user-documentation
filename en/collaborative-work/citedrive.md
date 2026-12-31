@@ -21,3 +21,7 @@ Choose **File → CiteDrive → Log in to CiteDrive**. JabRef opens the CiteDriv
 ## Pushing a library
 
 Choose **File → CiteDrive → Push to CiteDrive** to upload the currently open library to CiteDrive as plain BibTeX (local JabRef-specific metadata, such as file paths, is not sent). After a successful push, JabRef opens CiteDrive's import page in your browser so you can review the imported entries.
+
+## Importing from CiteDrive
+
+Choose **File → CiteDrive → Import from CiteDrive** to open CiteDrive's export page in your browser. From there you can export your CiteDrive references (e.g. as BibTeX) and then [import the downloaded file into JabRef](../collect/import/).

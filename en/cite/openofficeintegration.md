@@ -31,6 +31,13 @@ The **Settings** menu also offers:
 * **Add space before citation** / **Add space after citation** — insert a space before and/or after each inserted citation marker if one isn't already there.
 * **Zotero compatibility mode** — when using a CSL style (not a legacy JStyle), makes JabRef emit citations in a form that Zotero can also read, and lets JabRef read citations that Zotero inserted.
 
+## Importing and exporting cited entries
+
+The OpenOffice/LibreOffice panel also offers **Export cited** and **Import cited** buttons:
+
+* **Export cited** writes the entries cited in the connected document to a new library.
+* **Import cited** reads the entries cited in the connected document (recognizing citations in Zotero-compatible format) and adds the ones not yet present into the currently open library, reusing existing citation keys where possible and generating new keys only for entries that are not yet in the library.
+
 ## The style file
 
 To customize the citation style you need to select a style file, or use one of the default styles. In addition to JabRef's own JStyle format described below, you can also select a CSL style or, experimentally, a BibTeX `.bst` style file for the bibliography. The style defines the format of citations and the format of the bibliography. You can use standard JabRef export formatters to process fields before they are sent to OpenOffice. Through the style file, the intention is to give as much flexibility in citation styles as possible. You can switch style files at any time, and use the **Update** button to refresh your bibliography to follow the new style.
