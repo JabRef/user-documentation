@@ -1,6 +1,6 @@
 # Running AI on your own computer or GPU server
 
-This page shows how to let JabRef use a language model that runs on your own hardware, so that the content of your PDFs never reaches a commercial AI provider. This matters, for instance, when you work with unpublished manuscripts, reviews under confidentiality, or data covered by research ethics rules.
+This page shows how to let JabRef use a language model that runs on your own hardware, so that the content of your documents never reaches a commercial AI provider. This matters, for instance, when you work with unpublished manuscripts, reviews under confidentiality, or data covered by research ethics rules.
 
 The model can run in two places:
 
@@ -18,11 +18,11 @@ The steps are the same for both; if the model runs on your own computer, skip St
 
 ## What stays where
 
-When you chat with a PDF or let JabRef summarize it, three things happen:
+When you chat with a document or let JabRef summarize it, three things happen:
 
-1. JabRef reads the PDF on your device and cuts the text into small pieces.
-2. JabRef computes the "embeddings" of these pieces, also on your device. JabRef downloads the embedding model once; JabRef uploads no text of your PDFs.
-3. JabRef sends the relevant pieces together with your question to the language model. **This is the only step where PDF text leaves JabRef.** With the setup below, it goes to your own computer or server and nowhere else.
+1. JabRef reads the document on your device and cuts the text into small pieces.
+2. JabRef computes the "embeddings" of these pieces, also on your device. JabRef downloads the embedding model once; JabRef uploads no text of your files.
+3. JabRef sends the relevant pieces together with your question to the language model. **This is the only step where text in the document leaves JabRef.** With the setup below, it goes to your own computer or server and nowhere else.
 
 ## Step 1: Install Ollama
 
@@ -103,7 +103,7 @@ curl http://localhost:11434/v1/models
 The output lists the models you downloaded, for instance `qwen3.8:27b`.
 
 {% hint style="info" %}
-If you do not have SSH access to the server, ask your administrator to make Ollama reachable within your institute's network. Then you use `http://gpu-server.example.org:11434/v1` instead of `http://localhost:11434/v1` in the next step. Keep in mind that the text of your PDFs then travels unencrypted through that network.
+If you do not have SSH access to the server, ask your administrator to make Ollama reachable within your institute's network. Then you use `http://gpu-server.example.org:11434/v1` instead of `http://localhost:11434/v1` in the next step. Keep in mind that the text of your document then travels unencrypted through that network.
 {% endhint %}
 
 ## Step 3: Configure JabRef
@@ -130,7 +130,7 @@ Never enter a real API key of a commercial provider here. If you used one before
 ## Step 4: Try it
 
 1. If the model runs on a GPU server, start the SSH tunnel (Step 2).
-2. Open a library in JabRef and select an entry with a linked PDF.
+2. Open a library in JabRef and select an entry with a linked file.
 3. Open the "AI chat" tab in the entry editor and ask "What is the main contribution of this paper?".
 
 While JabRef is waiting for the answer, you can watch the model work (on the server, if you use one):
@@ -152,10 +152,6 @@ The output shows `qwen3.8:27b` together with its memory usage.
 
 Which model makes sense depends on your hardware budget.
 
-{% hint style="info" %}
-This information dates from Dezember 2026. New models appear regularly, so if you read this later, try more modern models of a similar size.
-{% endhint %}
-
 #### Examples from the [Ollama Model library](https://ollama.com/library)
 
 | Memory requirements | Model | URL | Release Date | Notes |
@@ -170,22 +166,24 @@ This information dates from Dezember 2026. New models appear regularly, so if yo
 | 4 GB   | `granite4.2:3b-q8_0`              | [URL](https://ollama.com/library/granite4.2/tags)   | 2026-08 | Dense; enough to [add entries using reference text](../collect/newentryfromplaintext.md) |
 | 2,2 GB | `granite4.2:3b-q4_K_M`            | [URL](https://ollama.com/library/granite4.2/tags)   | 2026-08 | Q4_K_M is a [GGUF](https://github.com/ggml-org/ggml/blob/master/docs/gguf.md) file format that compresses the model |
 
-Stated memory requirements are taken from the Ollama model page and only a minimal estimate. Large context sizes will certainly require more memory.
 
+{% hint style="info" %}
+This information dates from Dezember 2026. New models appear regularly, so if you read this later, try more modern models of a similar size. Stated memory requirements are taken from the Ollama model page and only a minimal estimate. Large context sizes will certainly require more memory.
+{% endhint %}
 {% hint style="warning" %}
 Model names ending in `cloud` (for instance `deepseek-v4-pro:cloud`) do not run on your hardware. Ollama sends your requests to its own servers. Many of the largest models are only available this way in Ollama.
 {% endhint %}
 
 #### Jabref recommended embedding models
 
-| Model| Quality (Gemoetric mean of [MTEB](https://huggingface.co/spaces/mteb/leaderboard) benchmark score) | Speed | Size | languages | Notes |
+| Model | Quality (Gemoetric mean of [MTEB](https://huggingface.co/spaces/mteb/leaderboard) benchmark score) | Speed | Size | languages | Notes |
 | --- | --- | --- | --- | --- | --- |
-`intfloat/multilingual-e5-small` | High ([57,9](https://arxiv.org/pdf/2402.05672)) | fast | small | multilingual | Best compromise between quality, speed and size at the date of writing; MoE Architecture |
-`intfloat/multilingual-e5-large-instruct` | High ([64,4](https://arxiv.org/pdf/2402.05672))| slow | large | multilingual | |
-`BAAI/bge-m3` | | slow | large | multilingual | |
-`BAAI/bge-small-en-v1.5` | Medium | fast | small | English| |
+`intfloat/multilingual-e5-small`          | High ([57,9](https://arxiv.org/pdf/2402.05672)) | fast | small | multilingual | Best compromise between quality, speed and size at the date of writing; MoE Architecture |
+`intfloat/multilingual-e5-large-instruct` | High ([64,4](https://arxiv.org/pdf/2402.05672)) | slow | large | multilingual | |
+`BAAI/bge-m3`                             |                                                 | slow | large | multilingual | |
+`BAAI/bge-small-en-v1.5`                  | Medium                                          | fast | small | English      | |
 
-The embedding model always runs on your hardware, not on the server. If you change it after JabRef already processed your PDFs, run **Tools → Clear embeddings cache** so that JabRef computes the embeddings again.
+The embedding model always runs on your device, not on the server. If you change it after JabRef already processed your document, run **Tools → Clear embeddings cache** so that JabRef computes the embeddings again.
 
 
 ## Block sending data to commercial AI providers
@@ -211,9 +209,9 @@ Run `sudo nano /etc/hosts` and add these lines at the end:
 
 Note that this also blocks these providers for all other programs on your device.
 
-## How other JabRef-internal data can leave your device
+## How JabRef-internal data can leave your device through other means
 
-The AI features are not the only part of JabRef that talks to online services. If your PDFs must stay private, check these as well:
+The AI features are not the only part of JabRef that talks to online services. If your data must stay private, check these as well:
 
 * **Grobid.** In **File → Preferences → Web search**, section "Remote services", keep "Allow sending PDF files and raw citation strings to a JabRef online service (Grobid) to determine Metadata" unchecked. When JabRef asks whether to use Grobid on import, answer "No". Grobid receives the complete PDF file.
 * **Citation parsing.** In **File → Preferences → Web search**, the "Default plain citation parser" "LLM" uses the language model you configured above and thus stays on your hardware. "Grobid" uses the Grobid service.
