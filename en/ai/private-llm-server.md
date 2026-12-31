@@ -28,7 +28,7 @@ When you chat with a PDF or let JabRef summarize it, three things happen:
 
 * Ideally, the whole model should fit into the GPU memory (VRAM). Otherwise, the model runs partly in the main memory (slow) or even on the disk (unusable).
 * The "b" in a model name stands for **b**illion parameters. With the usual 4-bit compression, a model needs roughly 0.6 GB per billion parameters, plus some memory for the context window.
-* Smaller models are faster but answer worse. It is recommended to start with a model that fits your hardware and switch to a larger one if the answers are not good enough. Model training improves over time, so smaller newer models can beat older larger models in benchmarks.
+* Smaller models are faster but answer worse. It is recommended to start with a model that fits your hardware and only switch to a larger one if the responses are not good enough. Model training improves over time, so smaller newer models can beat older larger models in benchmarks.
 * Some models are a "mixture of experts". For example, `35b-a3b` means 35 billion parameters, of which only 3 billion work on each word. Such a model needs the memory of its full size but answers as fast as a small model.
 * Speed (tokens / second) depends largely on how fast the hardware can read its memory. A modern GPU with lots of memory is great. Hardware where the GPU shares the main memory works decently too, such as Apple computers with M-series chips. Some devices feature neural engines too. Other non-hardware approaches to optimize speed are unique model architectures (e.g. MoE or with N-Grams) and algorithms employed by the inference engines to make use of your hardware as optimally as possible.
 
