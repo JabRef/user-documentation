@@ -63,7 +63,7 @@ Model names ending in `cloud` (for instance `deepseek-v4-pro:cloud`) do not run 
 | Model| Quality (Gemoetric mean of [MTEB](https://huggingface.co/spaces/mteb/leaderboard) benchmark score) | Speed | Size | languages | Notes |
 | --- | --- | --- | --- | --- | --- |
 `intfloat/multilingual-e5-small` | High ([57,9](https://arxiv.org/pdf/2402.05672)) | fast | small | multilingual | Best compromise between quality, speed and size at the date of writing; MoE Architecture |
-`intfloat/multilingual-e5-large-instruct` | High ([64,4](https://arxiv.org/pdf/2402.05672))| slow | large | multilingual | Best overall quality at the date of writing |
+`intfloat/multilingual-e5-large-instruct` | High ([64,4](https://arxiv.org/pdf/2402.05672))| slow | large | multilingual | |
 `BAAI/bge-m3` | | slow | large | multilingual | |
 `BAAI/bge-small-en-v1.5` | Medium | fast | small | English| |
 
