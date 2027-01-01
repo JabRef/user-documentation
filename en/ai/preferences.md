@@ -58,11 +58,13 @@ The "context window size" in our application helps the AI remember and respond t
 
 ### Temperature
 
-**Type**: float
+**Type**: float, optional
 
 **Requirements**: 0 >= && <= 2
 
 This setting controls how creative or focused the AI’s responses will be. A lower temperature (closer to 0) makes the AI more predictable, providing safer and more straightforward answers. A higher temperature (closer to 2) allows the AI to be more creative and varied in its responses, but it may also become less consistent. Adjust the temperature based on whether you prefer more accurate or more imaginative answers.
+
+Leave this setting empty to not send a temperature at all and use the model's own default. This is useful for models that reject a request which sets a temperature, such as some newer Claude models.
 
 ### Document splitter chunk size
 
