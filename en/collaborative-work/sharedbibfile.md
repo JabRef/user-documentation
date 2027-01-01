@@ -13,6 +13,12 @@ To make the sharing of a Bib\(la\)TeX library easier, it is recommended to set s
 * Check `Enable save formatters`, and defines these actions, to help enforcing a consistent format for the entries.
 
 
+## Automatically merging external changes
+
+Instead of reviewing every external change, you can let JabRef merge them into the open library on its own: enable **Automatically merge external changes** in **Library properties → Saving** (per library) or **File → Preferences → Libraries** (as a global default). Field-level changes to entries edited in both places are merged automatically; the review dialog below is only shown when the same field was changed differently in memory and on disk, or an entry was deleted on one side and changed on the other.
+
+With **Merge conflicted copies left by sync clients** also enabled, JabRef applies the same automatic merging to the "conflicted copy" files that sync tools such as Dropbox, Nextcloud, OneDrive, or Syncthing leave next to the library, and offers to delete a copy once nothing in it is left to review. See [Library properties](../setup/databaseproperties.md#automatically-merge-external-changes) for details.
+
 ## Reviewing external changes
 
 When the `bib` file changes on disk while it is open, JabRef shows a notification "External changes detected" with two actions:

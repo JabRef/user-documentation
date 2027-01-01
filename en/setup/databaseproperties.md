@@ -81,6 +81,16 @@ To avoid discarding changes involuntarily, and hence to allow a smooth collabora
 **This is not a security feature**, merely a way to prevent users from overwriting other users' changes inadvertently. This feature does not protect your library against malicious users.​
 {% endhint %}
 
+### Automatically merge external changes
+
+When this option is enabled, changes made to the library file by another program (or by yourself on another computer) are merged into the open library automatically, without showing the [external changes](../collaborative-work/sharedbibfile.md#reviewing-external-changes) review dialog. Field-level changes to entries that were also edited in JabRef are merged automatically as well; the review dialog is only shown when the same field of the same entry was changed differently in memory and on disk, or when an entry was deleted on one side and changed on the other.
+
+### Merge conflicted copies left by sync clients
+
+Sync clients such as Dropbox, Nextcloud, OneDrive, and Syncthing keep a "conflicted copy" of the library file next to the original when the same file was changed on two machines between syncs. When this option is enabled (it requires **Automatically merge external changes** to be on as well), JabRef also merges such conflicted copies into the open library, using the same rules as for the library file itself, and offers to delete the copy once nothing in it is left to review.
+
+Both settings can be set as a global default in **File → Preferences → Libraries**; the per-library setting here overrides the global default.
+
 ### Save sort order
 
 When saving the library, the order of the entries will be preserved if **Save entries in their original order** is selected. Alternatively, by selecting **Save entries ordered as specified**, you can choose to sort the entries using three criteria. For each criterion, you can type-in the field to be used and select the order.

@@ -261,6 +261,12 @@ To be detailed.
 
 [Springer](https://www.springer.com) (aka Springer Science+Business Media) is a global publishing company that publishes books, e-books, and peer-reviewed journals in science, technical and medical publishing. Springer also hosts a number of scientific catalogs, including SpringerLink, Springer Protocols, and SpringerImages ([Wikipedia](https://en.wikipedia.org/wiki/Springer\_Science%2BBusiness\_Media)).
 
+### WorldCat
+
+[WorldCat](https://search.worldcat.org/) is a union catalog of the collections of tens of thousands of libraries worldwide, maintained by OCLC.
+
+OCLC hands out API keys ("WSKey") to member libraries only. To search WorldCat, go to **File → Preferences → Web search**, click the key icon next to WorldCat, and enter your key and secret as `key:secret`.
+
 ### zbMATH Open
 
 [zbMATH Open](https://zbmath.org) is an abstracting and reviewing service in pure and applied mathematics. Its catalog contains about 4 million bibliographic entries with reviews or abstracts currently drawn from about 3,000 journals and book series, and 180,000 books. The coverage starts in the 18th century and is complete from 1868 to the present by the integration of the "Jahrbuch über die Fortschritte der Mathematik" catalog ([about](https://zbmath.org/about/)).

@@ -77,6 +77,7 @@ Commands:
   convert                Convert between bibliography formats.
   doi-to-bibtex          Converts a DOI to BibTeX
   fetch                  Fetch entries from a provider.
+  fix                    Lint and format a BibTeX library.
   generate-bib-from-aux  Generate small bib from aux file.
   get-cited-works        Outputs a list of works cited ("bibliography")
   get-citing-works       Outputs a list of works citing the work at hand
@@ -92,6 +93,25 @@ Hint: Using `jabkit <COMMAND> --help` will show the supported options for each c
 ## Updating PDF Metadata
 
 `jabkit pdf update` writes XMP metadata and/or an embedded BibTeX attachment to linked PDFs (`--format=xmp,bibtex-attachment`).
+
+## Linting and Formatting a Library
+
+`jabkit fix` checks and repairs a library's formatting by the rules it configures (the same rules as JabRef's save actions and integrity check). By default it prints the fixed library to standard output, leaving the input file untouched.
+
+```bash
+# report problems without changing anything
+jabkit fix --check library.bib
+
+# fix the library in place
+jabkit fix --in-place library.bib
+
+# apply a specific mode, e.g. only whitespace repairs
+jabkit fix --mode whitespace --in-place library.bib
+```
+
+Use `--rule` to turn an individual rule off, on (report only), or on (report and repair), optionally together with its own options (e.g. `--rule entry-brackets=fix:bracket=parentheses`). Add `--save-config` to store the chosen `--mode` and `--rule` options in the library itself, so that later `jabkit fix` runs and JabRef's own saves apply them without repeating the options.
+
+See `jabkit fix --help` for the full list of available modes and rules.
 
 ## Extracting References from a PDF
 

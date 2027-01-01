@@ -11,6 +11,7 @@ Here is the list of AI providers currently supported by JabRef:
 * Google
 * Hugging Face
 * Ollama
+* Anthropic
 
 You can find more information about providers in the [`langchain4j` documentation](https://docs.langchain4j.dev/category/language-models/). This is the framework that we use in JabRef. This page lists available integrations. It should be noted that JabRef is compatible with any provider that itself is compatible with the OpenAI API.
 
@@ -49,6 +50,13 @@ To get an OpenAI API key, follow these steps:
 3. There you will find a button "Create new key". Click on it
 4. You can optionally set up a name for the API key and its expiration date
 5. After the creation, you will see "Your key is:" with a string of random characters after that
+
+### How to get an Anthropic API key?
+
+1. Log in or create an account on the [Claude Console](https://platform.claude.com/)
+2. Go to the [API keys](https://platform.claude.com/keys/api-keys) page
+3. Click "Create key", name it, and choose its settings (expiration, linked account, scope)
+4. The Console shows the full key only once: copy it right away
 
 ### How to get a Hugging Face API key?
 
